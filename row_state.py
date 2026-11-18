@@ -27,6 +27,10 @@ class RowState:
     CAUTION: ClassVar["RowState"]
     WARNING: ClassVar["RowState"]
     ERROR: ClassVar["RowState"]
+    CAUTION_WARNING: ClassVar["RowState"]
+    CAUTION_ERROR: ClassVar["RowState"]
+    WARNING_ERROR: ClassVar["RowState"]
+    ALL: ClassVar["RowState"]
     
     def __init__(self, severity: Severity | Iterable[Severity] | None = None):
         severity_set: set[Severity] = set()
@@ -102,3 +106,7 @@ RowState.EMPTY = RowState()
 RowState.CAUTION = RowState(Severity.CAUTION)
 RowState.WARNING = RowState(Severity.WARNING)
 RowState.ERROR = RowState(Severity.ERROR)
+RowState.CAUTION_WARNING = RowState([Severity.CAUTION, Severity.WARNING])
+RowState.CAUTION_ERROR = RowState([Severity.CAUTION, Severity.ERROR])
+RowState.WARNING_ERROR = RowState([Severity.WARNING, Severity.ERROR])
+RowState.ALL = RowState([Severity.CAUTION, Severity.WARNING, Severity.ERROR])

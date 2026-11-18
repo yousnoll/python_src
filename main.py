@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 import widgets.list_view as lv
-from row_state import RowState, Severity
+from canvas_window import CanvasWindow
 
 profiler = cProfile.Profile()
 
@@ -16,12 +16,13 @@ root.configure(padx=10, pady=10)
 style = ttk.Style(root)
 style.configure("B.TFrame", background="blue")
 style.configure("Y.TFrame", background="yellow")
+style.configure("Debug1.TFrame", background="lightblue")
 
 image = tk.PhotoImage(file="C:\\tmp\\家のアイコン素材.png")
 
-paned_windows = ttk.PanedWindow(root, orient="horizontal")
-menu_frame = ttk.Frame(paned_windows, style="Y.TFrame", padding=10)
-list_view = lv.ListView(paned_windows, image)
+paned_window = ttk.PanedWindow(root, orient="horizontal")
+menu_frame = ttk.Frame(paned_window, style="Y.TFrame", padding=10)
+list_view = lv.ListView(paned_window, image)
 
 
 
@@ -38,18 +39,21 @@ def w_detach_and_reattach():
     profiler.print_stats()
     
 
+def show_canvas_window():
+    CanvasWindow(paned_window)
+
 ttk.Button(menu_frame, text="test data", command=list_view.insert_test_data).pack()
 ttk.Button(menu_frame, text="Fullreload", command=w_full_reload).pack()
 ttk.Button(menu_frame, text="De-Reatacch", command=w_detach_and_reattach).pack()
 ttk.Button(menu_frame, text="kair", command=list_view.insert_test_data2).pack()
 ttk.Button(menu_frame, text="Delete", command=list_view.delete_all).pack()
 ttk.Button(menu_frame, text="Error test", command=list_view.insert_test_error).pack()
+ttk.Button(menu_frame, text="Canvas", command=show_canvas_window).pack()
 
 
 
-paned_windows.add(menu_frame)
-paned_windows.add(list_view)
-paned_windows.pack(expand=True, fill="both")
-
+paned_window.add(menu_frame)
+paned_window.add(list_view)
+paned_window.pack(expand=True, fill="both")
 
 root.mainloop()
