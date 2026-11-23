@@ -2,6 +2,7 @@ import cProfile
 import tkinter as tk
 from tkinter import ttk
 
+import gallery_view
 import widgets.list_view as lv
 from canvas_window import CanvasWindow
 
@@ -17,6 +18,7 @@ style = ttk.Style(root)
 style.configure("B.TFrame", background="blue")
 style.configure("Y.TFrame", background="yellow")
 style.configure("Debug1.TFrame", background="lightblue")
+style.configure("Debug1.TFrame", background="lightgreen")
 
 image = tk.PhotoImage(file="C:\\tmp\\家のアイコン素材.png")
 
@@ -37,23 +39,27 @@ def w_detach_and_reattach():
     list_view.detach_and_reattach()
     profiler.disable()
     profiler.print_stats()
-    
 
 def show_canvas_window():
     CanvasWindow(paned_window)
 
-ttk.Button(menu_frame, text="test data", command=list_view.insert_test_data).pack()
-ttk.Button(menu_frame, text="Fullreload", command=w_full_reload).pack()
-ttk.Button(menu_frame, text="De-Reatacch", command=w_detach_and_reattach).pack()
-ttk.Button(menu_frame, text="kair", command=list_view.insert_test_data2).pack()
-ttk.Button(menu_frame, text="Delete", command=list_view.delete_all).pack()
-ttk.Button(menu_frame, text="Error test", command=list_view.insert_test_error).pack()
-ttk.Button(menu_frame, text="Canvas", command=show_canvas_window).pack()
+# ttk.Button(menu_frame, text="test data", command=list_view.insert_test_data).pack()
+# ttk.Button(menu_frame, text="Fullreload", command=w_full_reload).pack()
+# ttk.Button(menu_frame, text="De-Reatacch", command=w_detach_and_reattach).pack()
+# ttk.Button(menu_frame, text="kair", command=list_view.insert_test_data2).pack()
+# ttk.Button(menu_frame, text="Delete", command=list_view.delete_all).pack()
+# ttk.Button(menu_frame, text="Error test", command=list_view.insert_test_error).pack()
+# ttk.Button(menu_frame, text="Canvas", command=show_canvas_window).pack()
+# ttk.Button(menu_frame, text="Gallery", command=show_gallery_window).pack()
 
 
+# paned_window.add(menu_frame)
+# paned_window.add(list_view)
+# paned_window.pack(expand=True, fill="both")
 
-paned_window.add(menu_frame)
-paned_window.add(list_view)
-paned_window.pack(expand=True, fill="both")
+
+main_view = gallery_view.TrialView(root)
+main_view.pack(expand=True, fill="both")
+
 
 root.mainloop()
